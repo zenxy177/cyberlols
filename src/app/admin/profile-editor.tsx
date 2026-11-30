@@ -17,6 +17,8 @@ import {
   Moon,
   Music,
   Palette,
+  PanelRightClose,
+  PanelRightOpen,
   Pause,
   Play,
   Plus,
@@ -356,6 +358,7 @@ export function ProfileEditor({ profile }: { profile: Profile }) {
   const [form, setForm] = useState<Profile>(initial);
   const [originalForm, setOriginalForm] = useState<Profile>(initial);
   const [activeTab, setActiveTab] = useState<StudioTab>("identity");
+  const [showPreview, setShowPreview] = useState(true);
   const [previewDevice, setPreviewDevice] = useState<"desktop" | "mobile">("desktop");
   const [editorState, setEditorState] = useState<EditorState>({
     kind: "idle",
@@ -1695,100 +1698,159 @@ notify pgrst, 'reload schema';`;
         </div>
       </div>
 
-      {/* Main Studio Workspace: Left Editor Tabs | Right Live Preview */}
-      <div className="studio-split-layout">
-        {/* Left Column: Category Tabs & Settings */}
+      {/* Main Studio Workspace: Left Sidebar | Center Editor | Right Live Preview */}
+      <div className={`studio-split-layout ${showPreview ? "has-preview" : "no-preview"}`}>
+        {/* Left Sidebar Navigation */}
+        <aside className="studio-sidebar" aria-label="Stüdyo Menüsü">
+          <div className="studio-sidebar-group">
+            <span className="studio-sidebar-label">Profil</span>
+            <nav className="studio-tabs-bar" role="tablist">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === "identity"}
+                onClick={() => setActiveTab("identity")}
+                className={`studio-tab-btn ${activeTab === "identity" ? "is-active" : ""}`}
+              >
+                <User size={15} />
+                <span>Kimlik &amp; Bio</span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === "design"}
+                onClick={() => setActiveTab("design")}
+                className={`studio-tab-btn ${activeTab === "design" ? "is-active" : ""}`}
+              >
+                <Palette size={15} />
+                <span>Tasarım &amp; Medya</span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === "audio"}
+                onClick={() => setActiveTab("audio")}
+                className={`studio-tab-btn ${activeTab === "audio" ? "is-active" : ""}`}
+              >
+                <Music size={15} />
+                <span>Müzik &amp; Ses</span>
+              </button>
+            </nav>
+          </div>
+
+          <div className="studio-sidebar-group">
+            <span className="studio-sidebar-label">Görünüm &amp; Sosyal</span>
+            <nav className="studio-tabs-bar" role="tablist">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === "effects"}
+                onClick={() => setActiveTab("effects")}
+                className={`studio-tab-btn ${activeTab === "effects" ? "is-active" : ""}`}
+              >
+                <Sparkles size={15} />
+                <span>Efektler</span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === "discord"}
+                onClick={() => setActiveTab("discord")}
+                className={`studio-tab-btn ${activeTab === "discord" ? "is-active" : ""}`}
+              >
+                <MessageCircle size={15} />
+                <span>Discord &amp; Spotify</span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === "badges"}
+                onClick={() => setActiveTab("badges")}
+                className={`studio-tab-btn ${activeTab === "badges" ? "is-active" : ""}`}
+              >
+                <Award size={15} />
+                <span>Rozetler</span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === "socials"}
+                onClick={() => setActiveTab("socials")}
+                className={`studio-tab-btn ${activeTab === "socials" ? "is-active" : ""}`}
+              >
+                <Globe size={15} />
+                <span>Sosyal Linkler</span>
+                <span className="studio-tab-count">{form.links.length}</span>
+              </button>
+            </nav>
+          </div>
+
+          <div className="studio-sidebar-group">
+            <span className="studio-sidebar-label">Veri</span>
+            <nav className="studio-tabs-bar" role="tablist">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === "analytics"}
+                onClick={() => setActiveTab("analytics")}
+                className={`studio-tab-btn ${activeTab === "analytics" ? "is-active" : ""}`}
+              >
+                <BarChart3 size={15} />
+                <span>Analitik</span>
+              </button>
+            </nav>
+          </div>
+
+          <div className="studio-sidebar-footer">
+            <div className="sidebar-status-row">
+              <span className={`sidebar-status-dot ${form.is_published ? "is-live" : ""}`} />
+              <span>{form.is_published ? "Profil Yayında" : "Profil Gizli"}</span>
+            </div>
+            <span className="sidebar-status-hint">
+              {hasUnsavedChanges ? "Kaydedilmemiş değişiklikler var" : "Tüm ayarlar güncel"}
+            </span>
+          </div>
+        </aside>
+
+        {/* Center Column: Active Panel & Workspace Toolbar */}
         <div className="studio-left-column">
-          {/* Segmented Studio Tabs Bar */}
-          <nav className="studio-tabs-bar" role="tablist">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === "identity"}
-              onClick={() => setActiveTab("identity")}
-              className={`studio-tab-btn ${activeTab === "identity" ? "is-active" : ""}`}
-            >
-              <User size={15} />
-              <span>Kimlik & Bio</span>
-            </button>
+          <div className="studio-workspace-bar">
+            <div className="workspace-bar-title">
+              <span className="workspace-bar-eyebrow">Çalışma Alanı</span>
+              <strong>
+                {activeTab === "identity"
+                  ? "Kimlik & Bio"
+                  : activeTab === "design"
+                    ? "Tasarım & Medya"
+                    : activeTab === "audio"
+                      ? "Müzik & Ses"
+                      : activeTab === "effects"
+                        ? "Efektler"
+                        : activeTab === "discord"
+                          ? "Discord & Spotify"
+                          : activeTab === "badges"
+                            ? "Rozetler"
+                            : activeTab === "socials"
+                              ? "Sosyal Linkler"
+                              : "Analitik"}
+              </strong>
+            </div>
 
             <button
               type="button"
-              role="tab"
-              aria-selected={activeTab === "design"}
-              onClick={() => setActiveTab("design")}
-              className={`studio-tab-btn ${activeTab === "design" ? "is-active" : ""}`}
+              onClick={() => setShowPreview((prev) => !prev)}
+              className={`studio-btn studio-btn-sm studio-preview-toggle-btn ${showPreview ? "is-open" : ""}`}
+              title={showPreview ? "Canlı önizlemeyi gizle ve editörü genişlet" : "Canlı önizlemeyi göster"}
             >
-              <Palette size={15} />
-              <span>Tasarım & Medya</span>
+              {showPreview ? <PanelRightClose size={14} /> : <PanelRightOpen size={14} />}
+              <span>{showPreview ? "Önizlemeyi Gizle" : "Önizlemeyi Göster"}</span>
             </button>
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === "audio"}
-              onClick={() => setActiveTab("audio")}
-              className={`studio-tab-btn ${activeTab === "audio" ? "is-active" : ""}`}
-            >
-              <Music size={15} />
-              <span>Müzik & Ses</span>
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === "effects"}
-              onClick={() => setActiveTab("effects")}
-              className={`studio-tab-btn ${activeTab === "effects" ? "is-active" : ""}`}
-            >
-              <Sparkles size={15} />
-              <span>Rozetler & Efektler</span>
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === "discord"}
-              onClick={() => setActiveTab("discord")}
-              className={`studio-tab-btn ${activeTab === "discord" ? "is-active" : ""}`}
-            >
-              <MessageCircle size={15} />
-              <span>Discord & Spotify</span>
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === "badges"}
-              onClick={() => setActiveTab("badges")}
-              className={`studio-tab-btn ${activeTab === "badges" ? "is-active" : ""}`}
-            >
-              <Award size={15} />
-              <span>Rozetler</span>
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === "socials"}
-              onClick={() => setActiveTab("socials")}
-              className={`studio-tab-btn ${activeTab === "socials" ? "is-active" : ""}`}
-            >
-              <Globe size={15} />
-              <span>Sosyal Rozetler ({form.links.length})</span>
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === "analytics"}
-              onClick={() => setActiveTab("analytics")}
-              className={`studio-tab-btn ${activeTab === "analytics" ? "is-active" : ""}`}
-            >
-              <BarChart3 size={15} />
-              <span>Analitik</span>
-            </button>
-          </nav>
+          </div>
 
           {/* Tab Content Panels */}
           <div className="studio-tab-content">
@@ -3603,6 +3665,7 @@ notify pgrst, 'reload schema';`;
         </div>
 
         {/* Right Column: Live Interactive Profile Simulator */}
+        {showPreview ? (
         <aside className="studio-preview-column">
           <div className="simulator-frame">
             {/* Simulator Header Bar */}
@@ -3782,12 +3845,13 @@ notify pgrst, 'reload schema';`;
                     ?.scrollIntoView({ behavior: "smooth", block: "start" });
                 }}
               >
-                <SlidersHorizontal size={13} aria-hidden="true" />
-                Discord ölçülerini düzenle
+                  <SlidersHorizontal size={13} aria-hidden="true" />
+                <span>Discord ölçülerini düzenle</span>
               </button>
             </div>
           </div>
         </aside>
+        ) : null}
       </div>
 
       {/* Floating Sticky Cyber Action Bar */}

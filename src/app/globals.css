@@ -5567,56 +5567,209 @@ textarea:focus-visible {
 .stat-subtext { font-size: 11px; color: #64748b; }
 .stat-icon { color: #64748b; }
 
-/* ── Studio Split Layout ────────────────────────────────────────────────── */
+/* ── Studio Split Layout (Sidebar + Main + Toggleable Preview) ─────────── */
 .studio-split-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(340px, 0.9fr);
-  gap: 24px;
+  grid-template-columns: 236px minmax(0, 1fr) 390px;
+  gap: 20px;
   align-items: start;
 }
 
+.studio-split-layout.no-preview {
+  grid-template-columns: 236px minmax(0, 1fr);
+}
+
+/* ── Left Sidebar Navigation ────────────────────────────────────────────── */
+.studio-sidebar {
+  position: sticky;
+  top: 76px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(11, 14, 24, 0.86);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.studio-sidebar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.studio-sidebar-label {
+  padding: 0 10px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #526077;
+}
+
+/* ── Vertical Sidebar Tabs ──────────────────────────────────────────────── */
+.studio-tabs-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+.studio-tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #8291a8;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  text-align: left;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.studio-tab-btn:hover {
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.studio-tab-btn.is-active {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.14), rgba(139, 164, 255, 0.06));
+  border-color: rgba(56, 189, 248, 0.28);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 #38bdf8, 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+.studio-tab-btn.is-active svg {
+  color: #38bdf8;
+}
+
+.studio-tab-count {
+  margin-left: auto;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #94a3b8;
+  font-size: 10.5px;
+  font-weight: 700;
+  font-family: var(--mono);
+}
+
+.studio-tab-btn.is-active .studio-tab-count {
+  background: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+}
+
+.studio-sidebar-footer {
+  margin-top: 4px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(5, 7, 14, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.sidebar-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #64748b;
+}
+
+.sidebar-status-dot.is-live {
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.sidebar-status-hint {
+  font-size: 11px;
+  color: #64748b;
+}
+
+/* ── Center Column & Workspace Toolbar ──────────────────────────────────── */
 .studio-left-column {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
 }
 
-/* ── Tabs Bar ───────────────────────────────────────────────────────────── */
-.studio-tabs-bar {
+.studio-workspace-bar {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 6px;
-  background: rgba(10, 12, 22, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.075);
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
   border-radius: 12px;
+  background: rgba(11, 14, 24, 0.82);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.studio-tab-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: #7c8aa0;
-  font-size: 12px;
+.workspace-bar-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.workspace-bar-eyebrow {
+  font-size: 10px;
   font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #38bdf8;
 }
-.studio-tab-btn:hover {
-  color: #c8d4f0;
-  background: rgba(255, 255, 255, 0.045);
-}
-.studio-tab-btn.is-active {
-  background: rgba(100, 140, 255, 0.12);
-  border-color: rgba(100, 140, 255, 0.25);
+
+.workspace-bar-title strong {
+  font-size: 15px;
+  font-weight: 800;
   color: #ffffff;
-  box-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+  letter-spacing: -0.02em;
+}
+
+.studio-preview-toggle-btn {
+  background: rgba(56, 189, 248, 0.1);
+  border-color: rgba(56, 189, 248, 0.25);
+  color: #7dd3fc;
+}
+
+.studio-preview-toggle-btn:hover {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #ffffff;
+}
+
+.studio-preview-toggle-btn.is-open {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #cbd5e1;
+}
+
+.studio-preview-toggle-btn.is-open:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
 }
 
 /* ── Tab Content Panel ──────────────────────────────────────────────────── */
@@ -6344,12 +6497,36 @@ textarea:focus-visible {
 }
 
 .simulator-footer-hint {
-  padding: 8px 14px;
+  padding: 10px 14px;
   background: rgba(5, 7, 14, 0.9);
   border-top: 1px solid rgba(255, 255, 255, 0.055);
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
   font-size: 11px;
   color: #64748b;
+}
+
+.simulator-footer-hint button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  background: rgba(56, 189, 248, 0.08);
+  color: #7dd3fc;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s;
+}
+
+.simulator-footer-hint button:hover {
+  background: rgba(56, 189, 248, 0.18);
+  color: #ffffff;
 }
 
 .simulator-backdrop-video {
@@ -6599,10 +6776,34 @@ textarea:focus-visible {
 .studio-icon-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 
 /* ── Media Queries for Responsive Admin ─────────────────────────────────── */
-@media (max-width: 1100px) {
-  .studio-split-layout { grid-template-columns: 1fr; }
-  .studio-preview-column { position: static; }
-  .studio-stats-grid { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 1240px) {
+  .studio-split-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+  .studio-preview-column {
+    grid-column: 1 / -1;
+    position: static;
+  }
+}
+
+@media (max-width: 960px) {
+  .studio-split-layout,
+  .studio-split-layout.no-preview {
+    grid-template-columns: 1fr;
+  }
+  .studio-sidebar {
+    position: static;
+  }
+  .studio-tabs-bar {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .studio-tab-btn {
+    width: auto;
+  }
+  .studio-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 768px) {
